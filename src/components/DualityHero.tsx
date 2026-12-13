@@ -10,14 +10,15 @@ type Mode = "dark" | "light" | "shared";
 // visibility:hidden, so all three line up exactly at every screen size.
 function Content({ mode }: { mode: Mode }) {
   const mine = (owner: Mode) => (owner === mode ? "" : "invisible");
+  // Every layer gets the same explicit height, so centring lines up across all three.
   return (
-    <div className="wrap flex min-h-full flex-col pb-10 pt-28">
+    <div className="wrap flex min-h-[max(100svh,820px)] flex-col justify-center pb-16 pt-28">
       <h1
         className={`display whitespace-nowrap text-[clamp(84px,19vw,288px)] leading-[0.92] tracking-[-0.03em] ${mine("shared")}`}
       >
         Ahmed <em>Ali</em>
       </h1>
-      <div className={`mt-6 max-w-[620px] md:mt-8 ${mine("shared")}`}>
+      <div className={`mt-8 max-w-[620px] md:mt-10 ${mine("shared")}`}>
         <p className="text-[clamp(22px,2.2vw,30px)] font-medium tracking-[-0.02em]">
           Backend and AI engineer
         </p>
@@ -26,7 +27,7 @@ function Content({ mode }: { mode: Mode }) {
           problem first, then build the simplest system that holds up in daily use.
         </p>
       </div>
-      <div className={`mt-8 flex flex-wrap gap-3 ${mine("shared")}`}>
+      <div className={`mt-10 flex flex-wrap gap-3 md:mt-14 ${mine("shared")}`}>
         <Link
           href="/work"
           className="pointer-events-auto inline-flex h-13 items-center gap-2.5 rounded-full bg-bone px-7 font-medium text-ink transition-transform duration-300 hover:-translate-y-0.5"
@@ -115,7 +116,7 @@ export function DualityHero() {
         className="pointer-events-none absolute inset-y-0 w-0.5 bg-ember"
         style={{ left: `calc(${split}% - 1px)`, transition: `left ${ease}` }}
       >
-        <div className="absolute left-0 top-[46%]" style={{ transform: `translateX(${chipShift})`, transition: `transform ${ease}` }}>
+        <div className="absolute left-0 top-[86%]" style={{ transform: `translateX(${chipShift})`, transition: `transform ${ease}` }}>
           <div className="anim-nudge flex h-10 items-center gap-2 whitespace-nowrap rounded-full bg-ember px-4 text-[13px] font-semibold text-ink">
             <span>←</span>drag<span>→</span>
           </div>
