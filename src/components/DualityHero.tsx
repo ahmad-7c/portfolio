@@ -3,24 +3,6 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
-const pairs = [
-  {
-    label: "Internet provider",
-    problem: "Every payment written in paper registers. Online payments arrived with no name attached.",
-    system: "Customers pay from home, and every payment lands on the right account.",
-  },
-  {
-    label: "Law firm",
-    problem: "Next hearing dates passed by phone, noted late, and clients told last.",
-    system: "The next date saved in 30 seconds. The client told on WhatsApp in one tap.",
-  },
-  {
-    label: "Document AI",
-    problem: "Chatbots that make things up about your company's documents.",
-    system: "Answers with citations from your own files, or an honest “I don't know”.",
-  },
-];
-
 type Mode = "dark" | "light" | "shared";
 
 // The same layout is rendered three times (dark layer, light layer, blended
@@ -30,12 +12,8 @@ function Content({ mode }: { mode: Mode }) {
   const mine = (owner: Mode) => (owner === mode ? "" : "invisible");
   return (
     <div className="wrap flex min-h-full flex-col pb-10 pt-28">
-      <div className={`label font-medium ${mine(mode === "shared" ? "dark" : mode)}`}>
-        {mode === "light" ? "The system" : "The problem"}
-      </div>
-
       <h1
-        className={`display mt-4 whitespace-nowrap text-[clamp(84px,19vw,288px)] leading-[0.92] tracking-[-0.03em] ${mine("shared")}`}
+        className={`display whitespace-nowrap text-[clamp(84px,19vw,288px)] leading-[0.92] tracking-[-0.03em] ${mine("shared")}`}
       >
         Ahmed <em>Ali</em>
       </h1>
@@ -63,23 +41,6 @@ function Content({ mode }: { mode: Mode }) {
         </Link>
       </div>
 
-      <div className="min-h-10 flex-1" />
-
-      <div
-        className={`grid gap-6 border-t pt-6 md:grid-cols-3 md:gap-8 ${
-          mode === "light" ? "border-ink/20" : mode === "dark" ? "border-bone/20" : "invisible"
-        }`}
-      >
-        {pairs.map((p) => (
-          <div key={p.label}>
-            <div className={`label mb-2 ${mode === "light" ? "text-stone" : "text-ash"}`}>{p.label}</div>
-            <div className="grid text-[17px] leading-snug tracking-[-0.01em] md:text-[19px]">
-              <span className={`[grid-area:1/1] ${mode === "dark" ? "" : "invisible"}`}>{p.problem}</span>
-              <span className={`[grid-area:1/1] ${mode === "light" ? "" : "invisible"}`}>{p.system}</span>
-            </div>
-          </div>
-        ))}
-      </div>
     </div>
   );
 }
@@ -149,11 +110,6 @@ export function DualityHero() {
         <Content mode="shared" />
       </div>
 
-      <p className="sr-only">
-        Problems I have worked on, and the systems built for them:{" "}
-        {pairs.map((p) => `${p.label}: ${p.problem} ${p.system}`).join(" ")}
-      </p>
-
       <div
         aria-hidden
         className="pointer-events-none absolute inset-y-0 w-0.5 bg-ember"
@@ -161,7 +117,7 @@ export function DualityHero() {
       >
         <div className="absolute left-0 top-[46%]" style={{ transform: `translateX(${chipShift})`, transition: `transform ${ease}` }}>
           <div className="anim-nudge flex h-10 items-center gap-2 whitespace-nowrap rounded-full bg-ember px-4 text-[13px] font-semibold text-ink">
-            <span>←</span>problem · system<span>→</span>
+            <span>←</span>drag<span>→</span>
           </div>
         </div>
       </div>
