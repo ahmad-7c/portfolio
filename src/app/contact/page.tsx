@@ -33,7 +33,8 @@ export default function ContactPage() {
       </div>
       <div className="flex flex-col bg-bone px-[clamp(20px,4.4vw,64px)] pb-14 pt-16 md:pt-36">
         <p className="text-right text-[15px] text-stone">{site.location}</p>
-        <ContactForm email={site.email} />
+        {/* Read at build time on the server; redeploy after changing it in Vercel. */}
+        <ContactForm email={site.email} accessKey={process.env.WEB3FORMS_KEY || process.env.NEXT_PUBLIC_WEB3FORMS_KEY} />
       </div>
     </section>
   );
